@@ -59,9 +59,9 @@ class LocalRAGEngine:
         texts = []
         with tempfile.TemporaryDirectory() as td:
             pfx = os.path.join(td, "page")
-            subprocess.run(["pdftoppm", "-png", "-r", "300", filepath, pfx], check=False, timeout=120, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            subprocess.run(["pdftoppm", "-png", "-r", "200", filepath, pfx], check=False, timeout=300, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             for img in sorted(glob.glob(f"{pfx}-*.png")):
-                r = subprocess.run(["tesseract", img, "stdout", "-l", "hun+eng", "--psm", "6"], capture_output=True, text=True, check=False, timeout=120)
+                r = subprocess.run(["tesseract", img, "stdout", "-l", "hun+eng", "--psm", "6"], capture_output=True, text=True, check=False, timeout=300)
                 if r.stdout: texts.append(r.stdout.strip())
         return "\n".join(texts).strip()
 

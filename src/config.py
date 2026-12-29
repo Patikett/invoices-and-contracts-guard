@@ -22,8 +22,9 @@ def normalize_risk(risk: object, default: str = "LOW") -> str:
     return "LOW"
 
 def normalize_currency(curr: object, default: str = "HUF") -> str:
-    c = str(curr or default).strip().upper()
-    return "HUF" if c == "FT" else (c or default)
+    c = str(curr or "").strip().upper()
+    if c == "FT": return "HUF"
+    return c if len(c) == 3 and c.isascii() and c.isalpha() else default
 
 class Config:
     EXECUTION_MODE = os.getenv("EXECUTION_MODE", "offline").strip().lower()
